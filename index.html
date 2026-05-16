@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050507;
+  --s1:#0C0C10;
+  --s2:#12121A;
+  --s3:#1A1A26;
+  --border:#1E1E2E;
+  --border2:#2A2A3E;
+  --white:#F0EEFF;
+  --muted:#6B6B8A;
+  --muted2:#4A4A65;
+  --accent:#7C3AED;
+  --accent2:#9D6EFF;
+  --accent3:#C4B5FD;
+  --gold:#F59E0B;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 3rem;position:sticky;top:0;z-index:999;background:rgba(5,5,7,0.88);border-bottom:1px solid var(--border)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-0.02em;display:flex;align-items:center;gap:2px}
+.logo .s{color:var(--accent2)}.logo .amp{color:var(--muted)}.logo .f{color:var(--accent3)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;cursor:pointer}
+.nav-links a:hover{color:var(--white)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-badge{font-size:0.68rem;color:var(--accent3);background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);padding:0.3rem 0.8rem;border-radius:100px;letter-spacing:0.1em}
+.nav-cta{background:var(--accent);color:#fff;border:none;padding:0.6rem 1.4rem;font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:500;cursor:pointer;border-radius:6px;letter-spacing:0.06em;transition:opacity 0.2s}
+.nav-cta:hover{opacity:0.85}
+
+.hero{min-height:96vh;display:grid;grid-template-columns:1fr 1fr;padding:0 3rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding-right:4rem;padding-top:2rem;padding-bottom:2rem;border-right:1px solid var(--border)}
+.hero-right{display:flex;flex-direction:column;justify-content:center;padding-left:4rem}
+.eyebrow{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent3);margin-bottom:2rem}
+.eyebrow-line{width:24px;height:1px;background:var(--accent2)}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,5vw,4.8rem);font-weight:800;line-height:1;letter-spacing:-0.03em;margin-bottom:1.75rem}
+.hero-title .line-acc{color:var(--accent2)}
+.hero-title .line-out{color:transparent;-webkit-text-stroke:1px var(--border2)}
+.hero-desc{font-size:0.93rem;line-height:1.85;color:var(--muted);max-width:400px;margin-bottom:2.5rem;font-weight:300}
+.hero-ctas{display:flex;gap:0.85rem;margin-bottom:3.5rem}
+.btn-p{background:var(--accent);color:#fff;border:none;padding:0.85rem 1.75rem;font-family:'Inter',sans-serif;font-size:0.8rem;font-weight:500;cursor:pointer;border-radius:8px;letter-spacing:0.05em;transition:opacity 0.2s}
+.btn-p:hover{opacity:0.85}
+.btn-g{background:transparent;border:1px solid var(--border2);color:var(--white);padding:0.85rem 1.75rem;font-family:'Inter',sans-serif;font-size:0.8rem;font-weight:400;cursor:pointer;border-radius:8px;letter-spacing:0.05em;transition:all 0.2s}
+.btn-g:hover{border-color:var(--accent2);color:var(--accent3)}
+.hero-proof{display:flex;align-items:center;gap:1rem}
+.proof-avatars{display:flex}
+.proof-av{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);background:var(--s3);margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:600;color:var(--accent3)}
+.proof-av:first-child{margin-left:0}
+.proof-text{font-size:0.78rem;color:var(--muted)}
+.proof-text strong{color:var(--white);font-weight:500}
+
+.hero-card-stack{display:flex;flex-direction:column;gap:1rem}
+.hcard{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:border-color 0.2s}
+.hcard:hover{border-color:var(--border2)}
+.hcard-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem}
+.hcard-icon{width:40px;height:40px;border-radius:10px;background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.25);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.hcard-tag{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent3);background:rgba(124,58,237,0.1);padding:0.25rem 0.65rem;border-radius:100px;border:1px solid rgba(124,58,237,0.2)}
+.hcard-label{font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem;letter-spacing:0.06em}
+.hcard-val{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:-0.02em}
+.hcard-bar{height:4px;background:var(--border);border-radius:2px;margin-top:1rem;overflow:hidden}
+.hcard-fill{height:100%;background:var(--accent2);border-radius:2px}
+.hcard-row{display:flex;justify-content:space-between;margin-top:0.85rem}
+.hcard-stat{text-align:center}
+.hcard-stat-n{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700}
+.hcard-stat-l{font-size:0.65rem;color:var(--muted);margin-top:0.15rem;letter-spacing:0.06em}
+
+.ticker{background:var(--s1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0.8rem 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-block;animation:tick 25s linear infinite}
+.ticker-item{display:inline-flex;align-items:center;gap:0.75rem;margin:0 2rem;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+.ticker-dot{width:4px;height:4px;border-radius:50%;background:var(--accent2);flex-shrink:0}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.work{padding:5rem 3rem;border-bottom:1px solid var(--border)}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1rem}
+.sec-eye{font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent3);margin-bottom:0.6rem}
+.sec-title{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;line-height:1;letter-spacing:-0.02em}
+.notice{display:flex;align-items:center;gap:0.75rem;background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.18);color:#FCD34D;font-size:0.78rem;padding:0.85rem 1.25rem;border-radius:8px;margin-bottom:2.5rem;letter-spacing:0.02em}
+.notice-icon{font-size:0.9rem;flex-shrink:0}
+
+.proj-list{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.proj-row{background:var(--s1);display:flex;align-items:center;padding:1.5rem 2rem;cursor:pointer;transition:background 0.2s;gap:1.5rem;border-bottom:1px solid var(--border)}
+.proj-row:last-child{border-bottom:none}
+.proj-row:hover{background:var(--s2)}
+.proj-row:hover .parr{color:var(--accent2);transform:translate(3px,-3px)}
+.pnum{font-family:'Syne',sans-serif;font-size:0.7rem;font-weight:700;color:var(--muted2);min-width:2rem}
+.picon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;border:1px solid var(--border2)}
+.pinfo{flex:1}
+.pname{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.2rem;letter-spacing:-0.01em}
+.pdesc{font-size:0.78rem;color:var(--muted);letter-spacing:0.01em}
+.pright{display:flex;align-items:center;gap:0.85rem}
+.ptag{background:rgba(124,58,237,0.1);color:var(--accent3);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.28rem 0.7rem;border-radius:100px;border:1px solid rgba(124,58,237,0.2)}
+.extag{background:rgba(245,158,11,0.08);color:#FCD34D;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.25rem 0.65rem;border-radius:100px;border:1px solid rgba(245,158,11,0.18)}
+.parr{font-size:1rem;color:var(--muted2);transition:all 0.2s}
+
+.preview-panel{display:none;background:var(--s2);border-top:1px solid var(--border)}
+.preview-panel.open{display:block}
+.prev-head{display:flex;justify-content:space-between;align-items:center;padding:0.9rem 2rem;border-bottom:1px solid var(--border)}
+.prev-label{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+.close-btn{background:var(--s1);color:var(--white);border:1px solid var(--border2);padding:0.32rem 0.85rem;font-size:0.72rem;font-family:'Inter',sans-serif;cursor:pointer;border-radius:6px;transition:all 0.2s}
+.close-btn:hover{border-color:var(--accent2);color:var(--accent3)}
+.prev-body{padding:1.5rem 2rem 2rem}
+.browser{border:1px solid var(--border2);border-radius:10px;overflow:hidden}
+.browser-top{background:var(--s3);padding:0.55rem 1rem;display:flex;align-items:center;gap:0.45rem;border-bottom:1px solid var(--border)}
+.bdot{width:9px;height:9px;border-radius:50%}
+
+.services{padding:5rem 3rem;border-bottom:1px solid var(--border);background:var(--s1)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+.svc-card{background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:2rem;transition:border-color 0.3s,background 0.3s}
+.svc-card:hover{border-color:var(--accent);background:var(--s3)}
+.svc-icon-wrap{width:46px;height:46px;border-radius:12px;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.22);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1.25rem}
+.svc-n{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent3);margin-bottom:0.5rem}
+.svc-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:0.75rem;letter-spacing:-0.01em}
+.svc-desc{font-size:0.82rem;line-height:1.75;color:var(--muted)}
+
+.pricing{padding:5rem 3rem;border-bottom:1px solid var(--border)}
+.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+.pcard{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:2rem;position:relative}
+.pcard.hot{border-color:var(--accent);background:rgba(124,58,237,0.05)}
+.hot-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.25rem 0.9rem;border-radius:100px;white-space:nowrap}
+.p-tier{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.75rem}
+.p-amount{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;line-height:1;letter-spacing:-0.03em;margin-bottom:0.2rem}
+.p-amount sub{font-size:1rem;font-weight:400;color:var(--muted);letter-spacing:0}
+.p-tagline{font-size:0.8rem;color:var(--muted);padding-bottom:1.5rem;margin-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.p-feats{list-style:none;display:flex;flex-direction:column;gap:0.65rem;margin-bottom:2rem}
+.p-feats li{font-size:0.8rem;color:var(--muted);display:flex;align-items:center;gap:0.6rem}
+.p-feats li::before{content:'';width:16px;height:16px;border-radius:50%;background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);flex-shrink:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%239D6EFF' stroke-width='3'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center}
+.pbtn{width:100%;background:var(--s3);color:var(--white);border:1px solid var(--border2);padding:0.8rem;font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:500;cursor:pointer;border-radius:8px;letter-spacing:0.06em;transition:all 0.2s}
+.pbtn:hover{border-color:var(--accent2);color:var(--accent3)}
+.pcard.hot .pbtn{background:var(--accent);border-color:var(--accent);color:#fff}
+.pcard.hot .pbtn:hover{opacity:0.85}
+
+.process{padding:5rem 3rem;border-bottom:1px solid var(--border);background:var(--s1)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:14px;overflow:hidden;margin-top:2.5rem}
+.step{background:var(--s1);padding:2rem 1.5rem;position:relative}
+.step-n{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--border2);line-height:1;margin-bottom:1.25rem;letter-spacing:-0.03em}
+.step-name{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:0.6rem;letter-spacing:-0.01em}
+.step-desc{font-size:0.78rem;line-height:1.7;color:var(--muted)}
+
+.about{padding:5rem 3rem;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-title{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;line-height:1.05;letter-spacing:-0.02em;margin-bottom:1.25rem}
+.about-title span{color:var(--accent2)}
+.about-p{font-size:0.88rem;line-height:1.9;color:var(--muted);margin-bottom:1.1rem}
+.team-wrap{display:flex;flex-direction:column;gap:1rem}
+.tcard{background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:1.5rem;display:flex;align-items:center;gap:1.25rem;transition:border-color 0.2s}
+.tcard:hover{border-color:var(--accent)}
+.av{width:50px;height:50px;border-radius:50%;background:rgba(124,58,237,0.15);border:1.5px solid rgba(124,58,237,0.35);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--accent2);flex-shrink:0}
+.tname{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.2rem;letter-spacing:-0.01em}
+.trole{font-size:0.75rem;color:var(--muted)}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.75rem}
+.astat{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:1.25rem}
+.astat-n{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--accent2);letter-spacing:-0.02em}
+.astat-l{font-size:0.72rem;color:var(--muted);margin-top:0.2rem;letter-spacing:0.04em}
+
+.contact{padding:5rem 3rem;background:var(--bg)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.contact-title{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;line-height:1;letter-spacing:-0.03em;margin-bottom:1rem}
+.contact-title span{color:var(--accent2)}
+.contact-p{font-size:0.88rem;line-height:1.9;color:var(--muted);margin-bottom:2rem}
+.contact-links{display:flex;gap:0.85rem;flex-wrap:wrap}
+.clink{display:inline-flex;align-items:center;gap:0.5rem;background:var(--s2);color:var(--white);border:1px solid var(--border2);padding:0.85rem 1.6rem;font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:500;cursor:pointer;border-radius:8px;transition:all 0.2s;text-decoration:none;letter-spacing:0.04em}
+.clink:hover{border-color:var(--accent2);color:var(--accent3)}
+.clink.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.clink.main:hover{opacity:0.85;color:#fff}
+.contact-form-side{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:2.5rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--s2);border:1px solid var(--border2);color:var(--white);padding:0.75rem 1rem;font-family:'Inter',sans-serif;font-size:0.85rem;border-radius:8px;outline:none;transition:border-color 0.2s}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent2)}
+.form-group textarea{height:100px;resize:none}
+.form-group select option{background:var(--s2)}
+.submit-btn{width:100%;background:var(--accent);color:#fff;border:none;padding:0.9rem;font-family:'Inter',sans-serif;font-size:0.82rem;font-weight:500;cursor:pointer;border-radius:8px;letter-spacing:0.06em;margin-top:0.5rem;transition:opacity 0.2s}
+.submit-btn:hover{opacity:0.85}
+
+footer{background:var(--s1);border-top:1px solid var(--border);padding:1.75rem 3rem;display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:-0.02em}
+.footer-logo .s{color:var(--accent2)}.footer-logo .amp{color:var(--muted2)}.footer-logo .f{color:var(--accent3)}
+footer p{font-size:0.72rem;color:var(--muted2)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="s">S</span><span class="amp">&</span><span class="f">F</span>&nbsp;Websites</div>
+  <ul class="nav-links">
+    <li><a onclick="document.querySelector('.work').scrollIntoView({behavior:'smooth'})">Work</a></li>
+    <li><a onclick="document.querySelector('.services').scrollIntoView({behavior:'smooth'})">Services</a></li>
+    <li><a onclick="document.querySelector('.pricing').scrollIntoView({behavior:'smooth'})">Pricing</a></li>
+    <li><a onclick="document.querySelector('.about').scrollIntoView({behavior:'smooth'})">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-badge">Open for projects</span>
+    <button class="nav-cta" onclick="document.querySelector('.contact').scrollIntoView({behavior:'smooth'})">Get a quote</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow"><span class="eyebrow-line"></span>S&F Websites — Kolding, Denmark</div>
+    <h1 class="hero-title">
+      <div>We design</div>
+      <div class="line-acc">websites that</div>
+      <div class="line-out">actually work.</div>
+    </h1>
+    <p class="hero-desc">Two young designers building premium websites for businesses across Denmark. Fast delivery, sharp design, prices that make sense.</p>
+    <div class="hero-ctas">
+      <button class="btn-p" onclick="document.querySelector('.work').scrollIntoView({behavior:'smooth'})">See our work</button>
+      <button class="btn-g" onclick="document.querySelector('.pricing').scrollIntoView({behavior:'smooth'})">View pricing</button>
+    </div>
+    <div class="hero-proof">
+      <div class="proof-avatars">
+        <div class="proof-av">S</div>
+        <div class="proof-av">M</div>
+        <div class="proof-av">★</div>
+      </div>
+      <p class="proof-text"><strong>Sebastian & Marc</strong> — delivering results since 2025</p>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card-stack">
+      <div class="hcard">
+        <div class="hcard-top">
+          <div class="hcard-icon">⚡</div>
+          <span class="hcard-tag">Delivery speed</span>
+        </div>
+        <div class="hcard-label">Average turnaround</div>
+        <div class="hcard-val">3–5 Days</div>
+        <div class="hcard-bar"><div class="hcard-fill" style="width:85%"></div></div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-top">
+          <div class="hcard-icon">💎</div>
+          <span class="hcard-tag">Starting price</span>
+        </div>
+        <div class="hcard-row">
+          <div class="hcard-stat"><div class="hcard-stat-n" style="color:var(--accent2)">3.000 kr.</div><div class="hcard-stat-l">Starter site</div></div>
+          <div class="hcard-stat"><div class="hcard-stat-n">5.000 kr.</div><div class="hcard-stat-l">Business site</div></div>
+          <div class="hcard-stat"><div class="hcard-stat-n" style="color:var(--muted)">Custom</div><div class="hcard-stat-l">Advanced</div></div>
+        </div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-top">
+          <div class="hcard-icon">✦</div>
+          <span class="hcard-tag">Our promise</span>
+        </div>
+        <div class="hcard-label">Client satisfaction</div>
+        <div class="hcard-val">100%</div>
+        <div class="hcard-bar"><div class="hcard-fill" style="width:100%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="ticker-dot"></span>Web Design</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Mobile Friendly</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Fast Delivery</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Local Businesses</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Affordable Pricing</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Based in Denmark</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Custom Built</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>No Templates</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Web Design</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Mobile Friendly</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Fast Delivery</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Local Businesses</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Affordable Pricing</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Based in Denmark</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Custom Built</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>No Templates</span>
+  </div>
+</div>
+
+<section class="work">
+  <div class="section-head">
+    <div>
+      <p class="sec-eye">Our work</p>
+      <h2 class="sec-title">Example projects</h2>
+    </div>
+  </div>
+  <div class="notice">
+    <span class="notice-icon">⚠</span>
+    These are example projects created to demonstrate our design capabilities — not real clients. Your business could be next.
+  </div>
+  <div class="proj-list">
+    <div>
+      <div class="proj-row" onclick="togglePreview('barber')">
+        <span class="pnum">01</span>
+        <div class="picon" style="background:rgba(200,150,62,0.1)">✂️</div>
+        <div class="pinfo">
+          <div class="pname">King's Cut Barbershop</div>
+          <div class="pdesc">Dark premium website — services, team & booking</div>
+        </div>
+        <div class="pright">
+          <span class="ptag">Local business</span>
+          <span class="extag">Example</span>
+          <span class="parr" id="arr-barber">→</span>
+        </div>
+      </div>
+      <div class="preview-panel" id="preview-barber">
+        <div class="prev-head"><span class="prev-label">King's Cut — Example</span><button class="close-btn" onclick="togglePreview('barber')">Close ✕</button></div>
+        <div class="prev-body"><div class="browser"><div class="browser-top"><div class="bdot" style="background:#FF5F57"></div><div class="bdot" style="background:#FEBC2E"></div><div class="bdot" style="background:#28C840"></div></div><div id="c-barber"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="proj-row" onclick="togglePreview('aurora')">
+        <span class="pnum">02</span>
+        <div class="picon" style="background:rgba(124,58,237,0.1)">✦</div>
+        <div class="pinfo">
+          <div class="pname">Aurora Creative Studio</div>
+          <div class="pdesc">Elegant agency site — portfolio, services & contact</div>
+        </div>
+        <div class="pright">
+          <span class="ptag">Agency</span>
+          <span class="extag">Example</span>
+          <span class="parr" id="arr-aurora">→</span>
+        </div>
+      </div>
+      <div class="preview-panel" id="preview-aurora">
+        <div class="prev-head"><span class="prev-label">Aurora Studio — Example</span><button class="close-btn" onclick="togglePreview('aurora')">Close ✕</button></div>
+        <div class="prev-body"><div class="browser"><div class="browser-top"><div class="bdot" style="background:#FF5F57"></div><div class="bdot" style="background:#FEBC2E"></div><div class="bdot" style="background:#28C840"></div></div><div id="c-aurora"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="proj-row" onclick="togglePreview('restaurant')">
+        <span class="pnum">03</span>
+        <div class="picon" style="background:rgba(16,185,129,0.1)">🍽</div>
+        <div class="pinfo">
+          <div class="pname">Brasa Restaurant</div>
+          <div class="pdesc">Warm wood-fired restaurant — menu, story & reservations</div>
+        </div>
+        <div class="pright">
+          <span class="ptag">Restaurant</span>
+          <span class="extag">Example</span>
+          <span class="parr" id="arr-restaurant">→</span>
+        </div>
+      </div>
+      <div class="preview-panel" id="preview-restaurant">
+        <div class="prev-head"><span class="prev-label">Brasa Restaurant — Example</span><button class="close-btn" onclick="togglePreview('restaurant')">Close ✕</button></div>
+        <div class="prev-body"><div class="browser"><div class="browser-top"><div class="bdot" style="background:#FF5F57"></div><div class="bdot" style="background:#FEBC2E"></div><div class="bdot" style="background:#28C840"></div></div><div id="c-restaurant"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <p class="sec-eye">What we offer</p>
+  <h2 class="sec-title">Our services</h2>
+  <div class="svc-grid">
+    <div class="svc-card">
+      <div class="svc-icon-wrap">🏪</div>
+      <div class="svc-n">01 — Service</div>
+      <div class="svc-name">Business Website</div>
+      <p class="svc-desc">A full professional website covering everything your business needs — home, about, services, gallery and contact. Built from scratch, no templates.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon-wrap">⚡</div>
+      <div class="svc-n">02 — Service</div>
+      <div class="svc-name">Landing Page</div>
+      <p class="svc-desc">One focused page designed to convert. Perfect for promotions, events, or getting online fast without paying for a full site.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon-wrap">🔧</div>
+      <div class="svc-n">03 — Service</div>
+      <div class="svc-name">Website Makeover</div>
+      <p class="svc-desc">Old, ugly, or outdated website? We redesign it from scratch. Same content — completely new look that you'll actually be proud to share.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <p class="sec-eye">Pricing</p>
+  <h2 class="sec-title">Simple, honest prices</h2>
+  <div class="p-grid">
+    <div class="pcard">
+      <div class="p-tier">Starter</div>
+      <div class="p-amount">3.000 <sub>kr.</sub></div>
+      <div class="p-tagline">Get online fast</div>
+      <ul class="p-feats">
+        <li>1-page landing site</li>
+        <li>Mobile friendly</li>
+        <li>Contact section</li>
+        <li>Delivered in 3 days</li>
+        <li>Free small edits</li>
+      </ul>
+      <button class="pbtn" onclick="document.querySelector('.contact').scrollIntoView({behavior:'smooth'})">Get started</button>
+    </div>
+    <div class="pcard hot">
+      <div class="hot-badge">Most popular</div>
+      <div class="p-tier">Business</div>
+      <div class="p-amount">5.000 <sub>kr.</sub></div>
+      <div class="p-tagline">Full website for your business</div>
+      <ul class="p-feats">
+        <li>Up to 5 pages</li>
+        <li>Mobile friendly</li>
+        <li>Menu, gallery or booking</li>
+        <li>Contact form</li>
+        <li>Delivered in 5 days</li>
+        <li>1 month free edits</li>
+      </ul>
+      <button class="pbtn" onclick="document.querySelector('.contact').scrollIntoView({behavior:'smooth'})">Get started</button>
+    </div>
+    <div class="pcard">
+      <div class="p-tier">Custom</div>
+      <div class="p-amount">Let's <sub>talk</sub></div>
+      <div class="p-tagline">Something unique</div>
+      <ul class="p-feats">
+        <li>Any size or complexity</li>
+        <li>Custom features</li>
+        <li>Booking systems</li>
+        <li>Online shop</li>
+        <li>We figure it out together</li>
+      </ul>
+      <button class="pbtn" onclick="document.querySelector('.contact').scrollIntoView({behavior:'smooth'})">Contact us</button>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <p class="sec-eye">How it works</p>
+  <h2 class="sec-title">Our process</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">01</div>
+      <div class="step-name">You reach out</div>
+      <p class="step-desc">Tell us about your business, what you need, and your budget. We reply within 24 hours.</p>
+    </div>
+    <div class="step">
+      <div class="step-n">02</div>
+      <div class="step-name">We plan it</div>
+      <p class="step-desc">We agree on the design direction, pages, and timeline. You approve before we start building.</p>
+    </div>
+    <div class="step">
+      <div class="step-n">03</div>
+      <div class="step-name">We build it</div>
+      <p class="step-desc">We design and build your site. You get a preview to review and request changes.</p>
+    </div>
+    <div class="step">
+      <div class="step-n">04</div>
+      <div class="step-name">You go live</div>
+      <p class="step-desc">We hand over your finished website, fully hosted and ready for the world to see.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div>
+    <p class="sec-eye">Who we are</p>
+    <h2 class="about-title">Two young guys.<br><span>One big mission.</span></h2>
+    <p class="about-p">We're Sebastian and Marc — two guys from Kolding, Denmark who realised that local businesses deserve great websites without being ripped off by big agencies.</p>
+    <p class="about-p">We build every site from scratch. No templates, no shortcuts. Just clean, fast, good-looking websites delivered in days not months.</p>
+    <div class="about-stats">
+      <div class="astat"><div class="astat-n">3–5</div><div class="astat-l">Days to deliver</div></div>
+      <div class="astat"><div class="astat-n">100%</div><div class="astat-l">Satisfaction rate</div></div>
+      <div class="astat"><div class="astat-n">0</div><div class="astat-l">Hidden fees</div></div>
+      <div class="astat"><div class="astat-n">24h</div><div class="astat-l">Response time</div></div>
+    </div>
+  </div>
+  <div class="team-wrap">
+    <div class="tcard">
+      <div class="av">S</div>
+      <div>
+        <div class="tname">Sebastian Schjerning</div>
+        <div class="trole">Web Design & Client Relations · Kolding</div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="av">M</div>
+      <div>
+        <div class="tname">Marc</div>
+        <div class="trole">Web Design & Development · Denmark</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="contact-wrap">
+    <div>
+      <p class="sec-eye">Get in touch</p>
+      <h2 class="contact-title">Ready for a<br><span>new website?</span></h2>
+      <p class="contact-p">Tell us about your business and we'll come back within 24 hours with ideas and a price. No commitment, no pressure.</p>
+      <div class="contact-links">
+        <a href="mailto:sebastian.schjerning@gmail.com" class="clink main">✉ Email us</a>
+        <a href="#" class="clink">Instagram</a>
+      </div>
+    </div>
+    <div class="contact-form-side">
+      <div class="form-group"><label>Your name</label><input type="text" placeholder="eg. Lars Hansen"></div>
+      <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.dk"></div>
+      <div class="form-group"><label>Business type</label><select><option value="">Select type...</option><option>Restaurant / Café</option><option>Barbershop / Salon</option><option>Retail / Shop</option><option>Freelancer / Portfolio</option><option>Other</option></select></div>
+      <div class="form-group"><label>Tell us about your project</label><textarea placeholder="What kind of website do you need? Any ideas on design or content?"></textarea></div>
+      <button class="submit-btn">Send message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo"><span class="s">S</span><span class="amp">&</span><span class="f">F</span> Websites</div>
+  <p>© 2025 S&F Websites · Kolding, Denmark</p>
+  <p>Built with Claude AI</p>
+</footer>
+
+<script>
+const barberHTML=`<html><head><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}:root{--black:#0D0D0D;--white:#F5F0E8;--gold:#C8963E;--gray:#1A1A1A;--muted:#888}body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white)}nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;border-bottom:1px solid #222;background:var(--black)}.logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--gold)}.nav-links{display:flex;gap:1.5rem;list-style:none}.nav-links a{text-decoration:none;color:#888;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase}.book-btn{background:var(--gold);color:var(--black);border:none;padding:0.45rem 1.1rem;font-size:0.72rem;font-weight:500;text-transform:uppercase;cursor:pointer}.hero{display:grid;grid-template-columns:1fr 1fr;min-height:75vh;padding:0 2rem}.hero-left{display:flex;flex-direction:column;justify-content:center;padding-right:2rem;border-right:1px solid #222}.hero-tag{font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}.hero-title{font-family:'Bebas Neue',sans-serif;font-size:4.5rem;line-height:0.9;margin-bottom:1.25rem}.hero-title span{color:var(--gold)}.hero-desc{font-size:0.82rem;line-height:1.7;color:#888;max-width:280px;margin-bottom:1.75rem}.cta-row{display:flex;gap:0.6rem}.btn{background:var(--gold);color:var(--black);border:none;padding:0.7rem 1.3rem;font-size:0.72rem;font-weight:500;text-transform:uppercase;cursor:pointer}.btn-o{background:none;border:1px solid #444;color:var(--white);padding:0.7rem 1.3rem;font-size:0.72rem;text-transform:uppercase;cursor:pointer}.hero-right{display:flex;flex-direction:column;justify-content:flex-end;padding:2rem;background:#111}.big-text{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:#1a1a1a;line-height:1;margin-bottom:1.25rem}.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#222;border:1px solid #222}.stat{background:var(--black);padding:1.25rem;text-align:center}.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--gold);line-height:1}.stat-label{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:#888;margin-top:0.25rem}.ticker{background:var(--gold);padding:0.55rem 0;overflow:hidden;white-space:nowrap}.ticker-inner{display:inline-block;animation:tick 15s linear infinite}.ticker-inner span{margin:0 1.5rem;font-size:0.68rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--black)}@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}.services{padding:2.5rem 2rem;background:#0a0a0a}.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#222;margin-top:1.25rem}.service-item{background:var(--black);padding:1.25rem;display:flex;justify-content:space-between;align-items:center}.service-name{font-size:0.85rem;font-weight:500;margin-bottom:0.15rem}.service-time{font-size:0.67rem;color:#888}.service-price{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold)}.sec-title{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--white)}.sec-label{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem}footer{background:var(--black);border-top:1px solid #222;padding:1.25rem 2rem;display:flex;justify-content:space-between}.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--gold)}footer p{font-size:0.7rem;color:#888}</style></head><body><nav><div class="logo">King's Cut</div><ul class="nav-links"><li><a>Services</a></li><li><a>Team</a></li><li><a>Contact</a></li></ul><button class="book-btn">Book Now</button></nav><section class="hero"><div class="hero-left"><p class="hero-tag">Premium Barbershop — Kolding</p><h1 class="hero-title">Look<br>Sharp.<br><span>Feel</span><br>King.</h1><p class="hero-desc">Expert cuts, clean fades, and classic shaves. Walk in looking good, walk out looking legendary.</p><div class="cta-row"><button class="btn">Book a Cut</button><button class="btn-o">Our Services</button></div></div><div class="hero-right"><div class="big-text">KING'S<br>CUT</div><div class="hero-stats"><div class="stat"><div class="stat-num">8+</div><div class="stat-label">Years open</div></div><div class="stat"><div class="stat-num">3K</div><div class="stat-label">Clients</div></div><div class="stat"><div class="stat-num">3</div><div class="stat-label">Barbers</div></div><div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Rating</div></div></div></div></section><div class="ticker"><div class="ticker-inner"><span>Haircut</span><span>·</span><span>Fade</span><span>·</span><span>Beard Trim</span><span>·</span><span>Hot Towel Shave</span><span>·</span><span>Kids Cut</span><span>·</span><span>Haircut</span><span>·</span><span>Fade</span><span>·</span><span>Beard Trim</span><span>·</span></div></div><section class="services"><p class="sec-label">What we offer</p><h2 class="sec-title">Services</h2><div class="services-grid"><div class="service-item"><div><div class="service-name">Classic Haircut</div><div class="service-time">30 min</div></div><div class="service-price">199 kr</div></div><div class="service-item"><div><div class="service-name">Skin Fade</div><div class="service-time">45 min</div></div><div class="service-price">249 kr</div></div><div class="service-item"><div><div class="service-name">Beard Trim</div><div class="service-time">20 min</div></div><div class="service-price">129 kr</div></div><div class="service-item"><div><div class="service-name">Hair + Beard</div><div class="service-time">60 min</div></div><div class="service-price">349 kr</div></div><div class="service-item"><div><div class="service-name">Hot Towel Shave</div><div class="service-time">40 min</div></div><div class="service-price">229 kr</div></div><div class="service-item"><div><div class="service-name">Kids Cut</div><div class="service-time">25 min</div></div><div class="service-price">149 kr</div></div></div></section><footer><div class="footer-logo">King's Cut</div><p>Made by S&F Websites</p></footer></body></html>`;
+
+const auroraHTML=`<html><head><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}:root{--cream:#FAF7F2;--ink:#1A1208;--gold:#C9933A;--warm:#F0E8D8;--muted:#8C7B6B}body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 2rem;border-bottom:1px solid rgba(26,18,8,0.1);background:var(--cream)}.logo{font-family:'Playfair Display',serif;font-size:1.3rem}.logo span{color:var(--gold)}.nav-links{display:flex;gap:1.75rem;list-style:none}.nav-links a{text-decoration:none;color:var(--ink);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;opacity:0.6}.nav-btn{background:var(--ink);color:var(--cream);border:none;padding:0.5rem 1.1rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer}.hero{display:grid;grid-template-columns:1fr 1fr;min-height:80vh;padding:0 2rem}.hero-text{display:flex;flex-direction:column;justify-content:center;padding-right:2.5rem}.hero-tag{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.85rem}.hero-title{font-family:'Playfair Display',serif;font-size:3rem;line-height:1.05;margin-bottom:1.25rem;font-weight:400}.hero-title em{color:var(--gold);font-style:italic}.hero-desc{font-size:0.85rem;line-height:1.8;color:var(--muted);max-width:300px;margin-bottom:1.75rem}.cta-row{display:flex;gap:0.65rem}.btn-p{background:var(--ink);color:var(--cream);border:none;padding:0.75rem 1.4rem;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer}.btn-g{background:none;border:1px solid var(--ink);color:var(--ink);padding:0.75rem 1.4rem;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer}.hero-visual{display:flex;align-items:center;justify-content:center;background:#faf4ec}.big-circle{width:320px;height:320px;border-radius:50%;background:linear-gradient(135deg,#E8D5B7,#C9933A,#8B5E1A);display:flex;align-items:center;justify-content:center}.inner-circle{width:240px;height:240px;border-radius:50%;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem}.stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold)}.stat-label{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:0.15rem}.marquee{background:var(--ink);color:var(--cream);padding:0.6rem 0;overflow:hidden;white-space:nowrap}.marquee-inner{display:inline-block;animation:m 18s linear infinite}.marquee-inner span{margin:0 1.5rem;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;opacity:0.6}@keyframes m{from{transform:translateX(0)}to{transform:translateX(-50%)}}.services{padding:3rem 2rem;background:var(--warm)}.sec-label{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem}.sec-title{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:400;margin-bottom:1.75rem}.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}.scard{background:var(--cream);padding:1.75rem;border-left:3px solid var(--gold)}.snum{font-family:'Playfair Display',serif;font-size:2rem;color:rgba(201,147,58,0.2);line-height:1;margin-bottom:0.6rem}.sname{font-size:0.88rem;font-weight:500;margin-bottom:0.4rem}.sdesc{font-size:0.78rem;line-height:1.7;color:var(--muted)}.testimonial{padding:3rem 2rem;background:var(--ink);color:var(--cream);text-align:center}.quote{font-family:'Playfair Display',serif;font-size:1.6rem;font-style:italic;font-weight:400;max-width:560px;margin:1.25rem auto;line-height:1.5}.author{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-top:0.85rem}footer{background:var(--ink);padding:1.25rem 2rem;display:flex;justify-content:space-between;border-top:1px solid #333}.footer-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream)}.footer-logo span{color:var(--gold)}footer p{font-size:0.7rem;color:rgba(255,255,255,0.3)}</style></head><body><nav><div class="logo">Au<span>r</span>ora</div><ul class="nav-links"><li><a>Work</a></li><li><a>Services</a></li><li><a>About</a></li></ul><button class="nav-btn">Start a Project</button></nav><section class="hero"><div class="hero-text"><p class="hero-tag">Creative Studio — Est. 2019</p><h1 class="hero-title">We craft brands that <em>leave marks</em></h1><p class="hero-desc">Aurora Studio is a boutique creative agency specialising in brand identity, web design, and visual storytelling.</p><div class="cta-row"><button class="btn-p">See Our Work</button><button class="btn-g">Our Process</button></div></div><div class="hero-visual"><div class="big-circle"><div class="inner-circle"><div class="stat-num">127</div><div class="stat-label">Brands Transformed</div></div></div></div></section><div class="marquee"><div class="marquee-inner"><span>Brand Identity</span><span>·</span><span>Web Design</span><span>·</span><span>Visual Strategy</span><span>·</span><span>Art Direction</span><span>·</span><span>Brand Identity</span><span>·</span><span>Web Design</span><span>·</span></div></div><section class="services"><p class="sec-label">What We Do</p><h2 class="sec-title">Services</h2><div class="services-grid"><div class="scard"><div class="snum">01</div><div class="sname">Brand Identity</div><p class="sdesc">Logos, colour systems, and brand guidelines that make you instantly recognisable.</p></div><div class="scard"><div class="snum">02</div><div class="sname">Web Design</div><p class="sdesc">Websites that convert visitors into customers. Beautiful and fast.</p></div><div class="scard"><div class="snum">03</div><div class="sname">Art Direction</div><p class="sdesc">Creative vision for campaigns, shoots, and editorial projects.</p></div></div></section><section class="testimonial"><div class="quote">"Aurora didn't just design our brand — they understood the soul of what we were trying to build."</div><p class="author">— Sofie Hansen, Maison Nordique</p></section><footer><div class="footer-logo">Au<span>r</span>ora</div><p>Made by S&F Websites</p></footer></body></html>`;
+
+const restaurantHTML=`<html><head><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}:root{--bg:#1C1208;--cream:#F5EDD8;--rust:#C4622D;--gold:#D4A847;--muted:#8C7A5E;--surface:#241A0C}body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--cream)}nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 2rem;border-bottom:1px solid rgba(255,255,255,0.08);background:var(--bg)}.logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;letter-spacing:0.08em;color:var(--cream)}.logo span{color:var(--rust)}.nav-links{display:flex;gap:1.75rem;list-style:none}.nav-links a{text-decoration:none;color:var(--muted);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase}.res-btn{background:var(--rust);color:var(--cream);border:none;padding:0.5rem 1.1rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:'Inter',sans-serif}.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:flex-end;padding:3rem 2rem;background:var(--bg)}.hero-tag{font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--rust);margin-bottom:0.85rem}.hero-title{font-family:'Cormorant Garamond',serif;font-size:4rem;line-height:0.95;margin-bottom:1.25rem;font-weight:600}.hero-title em{color:var(--rust);font-style:italic}.hero-sub{font-size:0.85rem;line-height:1.8;color:var(--muted);max-width:340px;margin-bottom:2rem}.cta-row{display:flex;gap:0.65rem}.btn-r{background:var(--rust);color:var(--cream);border:none;padding:0.75rem 1.5rem;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:'Inter',sans-serif}.btn-o{background:none;border:1px solid rgba(255,255,255,0.2);color:var(--cream);padding:0.75rem 1.5rem;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer}.menu-sec{padding:3rem 2rem;background:var(--surface)}.sec-label{font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--rust);margin-bottom:0.5rem}.sec-title{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;margin-bottom:2rem}.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.06)}.menu-item{background:var(--surface);padding:1.25rem;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}.mi-name{font-size:0.9rem;font-weight:500;margin-bottom:0.2rem}.mi-desc{font-size:0.72rem;color:var(--muted);line-height:1.5}.mi-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);white-space:nowrap}footer{background:var(--bg);border-top:1px solid rgba(255,255,255,0.08);padding:1.25rem 2rem;display:flex;justify-content:space-between}.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--cream)}.footer-logo span{color:var(--rust)}footer p{font-size:0.7rem;color:var(--muted)}</style></head><body><nav><div class="logo">Bra<span>s</span>a</div><ul class="nav-links"><li><a>Menu</a></li><li><a>Story</a></li><li><a>Find Us</a></li></ul><button class="res-btn">Reserve a Table</button></nav><section class="hero"><p class="hero-tag">Restaurant & Bar — Kolding</p><h1 class="hero-title">Food made with<br><em>fire & soul.</em></h1><p class="hero-sub">Brasa brings the warmth of wood-fired cooking to Kolding. Seasonal ingredients, bold flavours, unforgettable evenings.</p><div class="cta-row"><button class="btn-r">Reserve a Table</button><button class="btn-o">See the Menu</button></div></section><section class="menu-sec"><p class="sec-label">What's cooking</p><h2 class="sec-title">Our Menu</h2><div class="menu-grid"><div class="menu-item"><div><div class="mi-name">Wood-Fired Ribeye</div><div class="mi-desc">28-day aged, chimichurri, roasted garlic</div></div><div class="mi-price">285 kr</div></div><div class="menu-item"><div><div class="mi-name">Burrata & Heirloom</div><div class="mi-desc">Fresh burrata, tomatoes, basil oil</div></div><div class="mi-price">125 kr</div></div><div class="menu-item"><div><div class="mi-name">Grilled Sea Bass</div><div class="mi-desc">Lemon butter, capers, seasonal greens</div></div><div class="mi-price">245 kr</div></div><div class="menu-item"><div><div class="mi-name">Truffle Pasta</div><div class="mi-desc">Hand-rolled, black truffle, parmesan</div></div><div class="mi-price">195 kr</div></div></div></section><footer><div class="footer-logo">Bra<span>s</span>a</div><p>Made by S&F Websites</p></footer></body></html>`;
+
+function togglePreview(id){
+  const panel=document.getElementById('preview-'+id);
+  const arr=document.getElementById('arr-'+id);
+  const isOpen=panel.classList.contains('open');
+  document.querySelectorAll('.preview-panel').forEach(p=>p.classList.remove('open'));
+  document.querySelectorAll('.parr').forEach(a=>a.textContent='→');
+  if(!isOpen){
+    panel.classList.add('open');
+    arr.textContent='↓';
+    const c=document.getElementById('c-'+id);
+    if(!c.innerHTML){
+      const map={barber:barberHTML,aurora:auroraHTML,restaurant:restaurantHTML};
+      const blob=new Blob([map[id]],{type:'text/html'});
+      const iframe=document.createElement('iframe');
+      iframe.src=URL.createObjectURL(blob);
+      iframe.style.cssText='width:100%;height:580px;border:none;display:block';
+      c.appendChild(iframe);
+    }
+  }
+}
+</script>
+</body>
+</html>
